@@ -1,0 +1,93 @@
+.first {
+    height: 100vh;
+    padding: 20px;
+    background-image: url("https://c.pxhere.com/photos/37/23/kl_ntalersee_nocredit_publicdomain_pd_cc_creativecommons_ccommons_creative-126656.jpg!d");
+    margin-bottom: 40px;
+}
+
+.header-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 80px 20px;
+}
+
+.header-card h1 {
+    color: #f4f4f4;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+}
+
+.cards-wrapper {
+    width: 100%;
+    max-width: 900px;
+    overflow: hidden;
+}
+
+.cards {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.5s ease;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc(20% - 10px);
+    aspect-ratio: 4 / 3;
+    border-radius: 15px;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .card {
+        aspect-ratio: 2 / 3;
+    }
+}
+
+.card h4 {
+    font-family: "Playfair Display", Sans-serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: #262626;
+}
+
+.card.hidden {
+    display: none;
+}
+
+.card p {
+    font-size: 14px;
+    font-weight: 200;
+    color: black;
+}
+
+.card-link {
+    background-color: #0DA665;
+    height: fit-content;
+    width: fit-content;
+    padding: 3px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+}
+
+.circle-btn {
+    height: 50px;
+    width: 50px;
+    border-radius: 50px;
+    font-size: 20px;
+    background-color: #0DA665;
+    color: wheat;
+    border: none;
+}

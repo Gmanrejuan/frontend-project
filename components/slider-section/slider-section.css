@@ -1,0 +1,135 @@
+.img-slider-container {
+    width: 100%;
+    background-color: #D9F5DE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 20px;
+}
+
+.img-slider-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.third {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 40px;
+    background-color: white;
+    border-radius: 15px;
+}
+
+.significantImg {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.significantImg img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.content {
+    width: 50%;
+    padding: 20px;
+}
+
+.content h3 {
+    color: #0DA665;
+    font-size: 26px;
+    font-family: "Plus Jakarta Sans", Sans-serif;
+    margin-bottom: 10px;
+}
+
+.content h4 {
+    font-family: "Plus Jakarta Sans", Sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: #1E293B;
+    margin-bottom: 20px;
+}
+
+.content p {
+    margin-bottom: 30px;
+    margin-top: 0;
+    line-height: 1.6;
+    color: #666;
+}
+
+.content button {
+    background-color: transparent;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: "Plus Jakarta Sans", Sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid #0DA665;
+    color: #0DA665;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.content button:hover {
+    background-color: #0DA665;
+    color: white;
+}
+
+.circle-btn {
+    background-color: #0DA665;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.circle-btn:hover {
+    background-color: #0b8c54;
+    transform: scale(1.1);
+}
+
+.circle-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .third {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .significantImg,
+    .content {
+        width: 100%;
+    }
+    
+    .content h4 {
+        font-size: 30px;
+    }
+}

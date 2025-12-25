@@ -1,0 +1,62 @@
+.second {
+    height: 100vh;
+    padding: 0px 20px;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+.graph {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    height: 30%;
+    padding: 10px 10px 0px 10px;
+    width: 50%;
+    position: relative;
+}
+
+.graph::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; /* Increased from 40px to create more space */
+    left: 10px;
+    right: 10px;
+    border-bottom: 2px solid #000;
+    z-index: 1;
+}
+
+.bar {
+    width: 100px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+.bar p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.bar p:first-child {
+    margin-bottom: 10px; /* Add space between number and bar */
+}
+
+.bar p:last-child {
+    margin-top: 10px; /* Add space between bar and bottom label */
+}
+
+.fill {
+    width: 100%;
+    background-color: #0DA665;
+    border-radius: 5px 5px 0 0;
+}
+
+.second img {
+    width: 50%;
+    height: 80%;
+}

@@ -1,0 +1,14 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Import all component styles */
+@import url('components/navbar/navbar.css');
+@import url('components/header-section/header-section.css');
+@import url('components/chart-section/chart-section.css');
+@import url('components/slider-section/slider-section.css');
+@import url('components/news-section/news-section.css');
+@import url('components/footer/footer.css');

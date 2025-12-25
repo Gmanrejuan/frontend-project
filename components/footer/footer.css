@@ -1,0 +1,47 @@
+.fifth {
+    height: auto;
+    padding: 100px 20px;
+    background-color: #11342B;
+    display: flex;
+    color: white;
+    flex-direction: column;
+    align-items: center;
+}
+
+.links-container,
+.contact-container,
+.social-media-container {
+    flex: 1;
+}
+
+.links-container h4,
+.contact-container h4,
+.social-media-container h4 {
+    font-size: 20px;
+}
+
+.links-container h4,
+.contact-container h4,
+.social-media-container h4 {
+    font-size: 17px;
+    font-family: sans-serif;
+    font-weight: 50;
+}
+
+.links-container p {
+    color: #A3E96C;
+    font-size: 24px;
+}
+
+.service-container {
+    display: flex;
+}
+
+.copyright-container {
+    padding: 50px 10px 10px 10px;
+}
+
+.line {
+    border: 1px solid white;
+    width: 100%;
+}
