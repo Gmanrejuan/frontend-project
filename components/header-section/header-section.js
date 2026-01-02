@@ -1,3 +1,13 @@
+// loadComponent function is handled by main.js
+
+document.addEventListener('DOMContentLoaded', async () => {
+    // Component loading is handled by main.js
+    // Just initialize header slider when ready
+    setTimeout(() => {
+        if (window.initializeHeaderSlider) window.initializeHeaderSlider();
+    }, 200);
+});
+
 function initializeHeaderSlider() {
     const cards = document.querySelector('.cards');
     const totalCards = document.querySelectorAll('.card').length;

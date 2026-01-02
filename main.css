@@ -5,7 +5,6 @@ body {
     padding: 20px;
 }
 
-/* Import all component styles */
 @import url('components/navbar/navbar.css');
 @import url('components/header-section/header-section.css');
 @import url('components/chart-section/chart-section.css');
