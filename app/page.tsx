@@ -1,65 +1,120 @@
+"use client"
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import Navbar from "../components/Navbar/Navbar";
+import Footer from "../components/Footer";
+import SideFilter from "@/components/Filter/SideFilter";
+import TopFilter from "@/components/Filter/TopFilter";
+import { Product } from "./(features)/[category/men]/interface";
 
 export default function Home() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isOpen, setIsOpen] = useState(true); 
+  const [heightWidth, setHeightWidth] = useState(500);
+  const [skip, setSkip] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [cols, setCols] = useState('grid-cols-2');
+  const [colSpan, setColSpan] = useState('');
+  const observerTarget = useRef(null);
+
+  const fetchProducts = async () => {
+        console.log(cols);
+
+        if (isLoading || !hasMore) return;
+        
+        setIsLoading(true);
+        try {
+        const res = await fetch(`https://dummyjson.com/products?limit=10&skip=${skip}`);
+        const data = await res.json();
+        
+        if (data.products.length === 0) {
+            setHasMore(false);
+        } else {
+            setProducts(prev => [...prev, ...data.products]);
+            setSkip(prev => prev + 10);
+        }
+        } catch (err) {
+        console.error("Error fetching products:", err);
+        } finally {
+        setIsLoading(false);
+        }
+    };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          fetchProducts();
+        }
+      },
+      { threshold: 1.0 }
+    );
+
+    if (observerTarget.current) {
+      observer.observe(observerTarget.current);
+    }
+
+    return () => observer.disconnect();
+  }, [skip, hasMore, isLoading]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div>
+      <title>Home | Apex</title>
+      <div className="py-[1vh]">
+        <section>
+          <p className="text-[12px] font-bold mx-[12px] mb-[24px] md:px-[60px] container mx-auto">Home / Men</p>
+          <div className="h-[25vh] my-10">
+              <Image
+                  src="https://storage.apex4u.com/42ad0f36-b846-4586-a9db-f39b23fd789e.jpg"
+                  width={100}
+                  height={300}
+                  alt="Description of the product or image content" 
+                  className="h-[30vh] w-[100%]"
+                  />
+          </div>
+        </section>
+
+        <section className="py-[20px] md:px-[60px] container mx-auto">
+
+          <TopFilter isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} cols={cols} setCols={setCols} colSpan={colSpan} setColSpan={setColSpan} />
+
+          <div className="flex gap-4">
+            {isOpen && (
+              <aside className="w-[250px] shrink-0">
+                <SideFilter />
+              </aside>
+            )}
+            
+            <div className={`grid ${cols}  gap-5 w-full`}>
+              {products.map((product, ind) => {
+                const isLarge = ( ind%18 === 0 || ind%18 === 11);
+                const showColSpan = (isLarge && colSpan === "col-span-2 row-span-2") ? 'col-span-2 row-span-2' : '';
+                return(
+                    <Link href={`/men/${product.id}`} key={product.id} className={`block ${showColSpan}`}>
+                  <div className={`relative overflow-hidden`}>
+                     <Image 
+                        height={heightWidth} 
+                        width={heightWidth} 
+                        src={product.thumbnail} 
+                        alt={product.title} 
+                        className="object-cover transition-transform duration-300 hover:scale-130 hover:opacity-60"
+                     />
+                  </div>
+                  <p className="text-[12px] mt-2">{product.title}</p>
+                  <p className="font-bold text-[12px]">${product.price}</p>
+                </Link>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      </div>
+      <div ref={observerTarget} className="h-10 w-full flex justify-center items-center">
+            {isLoading && <p className="text-sm text-gray-500">Loading more products...</p>}
+            {!hasMore && <p className="text-sm text-gray-400">No more products to show.</p>}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
     </div>
   );
 }
